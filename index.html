@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5ed">
+  <title>Изучаем бурятский</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Новогодний снег на фоне -->
+  <div id="snow-container"></div>
+
+  <!-- ЭКРАН ЗАГРУЗКИ -->
+  <div id="splash-screen" class="splash">
+    <div class="splash-content">
+      <div class="splash-logo">🎄</div>
+      <h2 data-i18n="app_title">Изучаем бурятский</h2>
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">🎅</div>
+      <div class="brand-copy">
+        <span class="eyebrow" data-i18n="app_eyebrow">ТВОЙ ЯЗЫКОВОЙ ПУТЬ</span>
+        <strong data-i18n="app_title">Изучаем бурятский</strong>
+      </div>
+      <div class="streak"><span>🔥</span><b id="streak">1</b><small data-i18n="day">день</small></div>
+    </header>
+
+    <main id="main-content">
+      <!-- ===== ОНБОРДИНГ ===== -->
+      <section class="screen" id="onboarding-screen">
+        <div class="onb-step" id="onb-step-1">
+          <div class="onb-head">
+            <div class="mascot small" aria-hidden="true">🐻</div>
+            <span class="eyebrow" data-i18n="step_1_of_2">ШАГ 1 ИЗ 2</span>
+            <h1 data-i18n="what_native_lang">Какой у тебя<br>родной язык?</h1>
+            <p data-i18n="native_lang_desc">Это поможет подобрать объяснения и подсказки.</p>
+          </div>
+          <div class="chip-grid" id="lang-grid"></div>
+          <button type="button" class="primary-btn wide" id="onb-next" disabled><span data-i18n="next">Далее</span> <span class="arrow-circle">→</span></button>
+        </div>
+
+        <div class="onb-step" id="onb-step-2" hidden>
+          <div class="onb-head">
+            <span class="eyebrow" data-i18n="step_2_of_2">ШАГ 2 ИЗ 2</span>
+            <h1 data-i18n="why_learn">Для чего учишь<br>бурятский?</h1>
+            <p data-i18n="why_learn_desc">Подберём подходящие уроки и слова.</p>
+          </div>
+          <div class="chip-grid goal-grid" id="goal-grid"></div>
+          <div class="onb-actions">
+            <button type="button" class="ghost-btn" id="onb-back" data-i18n="back">← Назад</button>
+            <button type="button" class="primary-btn" id="onb-finish" disabled><span data-i18n="start">Начать</span> <span class="arrow-circle">→</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ГЛАВНАЯ ===== -->
+      <section class="screen active" id="home-screen">
+        <div class="welcome">
+          <div>
+            <span class="eyebrow" data-i18n="hello_eyebrow">СЭН БАЙНА!</span>
+            <h1 data-i18n="hello_title">Сайн байна,<br>ученик! 🎄</h1>
+            <p data-i18n="hello_desc">Каждый день — новое слово и шаг к цели.</p>
+          </div>
+          <div class="mascot" aria-hidden="true">🐻</div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-top"><span class="level-pill" data-i18n="level_1">⭐ УРОВЕНЬ 1</span><span class="xp">✨ <b id="xp">0</b> XP</span></div>
+          <h2 data-i18n="journey_starts">Твоё путешествие<br>начинается здесь</h2>
+          <p id="hero-sub">Осваивай бурятский в своём темпе.</p>
+          <button type="button" class="primary-btn" data-go="lessons"><span data-i18n="start_learning">Начать обучение</span> <span class="arrow-circle">→</span></button>
+          <div class="hero-decoration">❄️</div>
+        </div>
+
+        <div class="section-heading"><h2 data-i18n="your_progress">Твой прогресс</h2><span id="progress-label">0%</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="stats-row">
+          <div class="stat-card"><span>📚</span><b id="done-count">0</b><small data-i18n="levels_done">уровней пройдено</small></div>
+          <div class="stat-card"><span>⭐</span><b id="word-count">0</b><small data-i18n="words_learned">слов изучено</small></div>
+          <div class="stat-card"><span>🏆</span><b id="best-xp">0</b><small data-i18n="xp_earned">опыт получен</small></div>
+        </div>
+
+        <div class="section-heading"><h2 data-i18n="word_of_day">Слово дня</h2><span class="tiny-tag" data-i18n="repeat">ПОВТОРИ</span></div>
+        <article class="word-card">
+          <div class="word-emoji">❄️</div>
+          <div class="word-info"><h3 id="daily-word">Сайн байна!</h3><p id="daily-translation">Здравствуйте! / Привет!</p><small data-i18n="example">Пример для демонстрации</small></div>
+          <button type="button" class="sound-btn" id="daily-play" aria-label="Play">▶</button>
+        </article>
+      </section>
+
+      <!-- ===== КАТЕГОРИИ ===== -->
+      <section class="screen" id="lessons-screen">
+        <div class="page-heading"><span class="eyebrow" data-i18n="your_program">ТВОЯ ПРОГРАММА</span><h1 data-i18n="lessons_title">Уроки 📚</h1><p data-i18n="lessons_desc">5 категорий по 10 уровней в каждой.</p></div>
+        <div class="course-banner"><span>🌱</span><div><b data-i18n="first_steps">Первые шаги</b><small id="course-sub">5 категорий · 50 уровней</small></div><span class="course-status" id="course-status" data-i18n="in_progress">В пути</span></div>
+        <div class="lesson-list" id="category-list"></div>
+        <p class="notice" data-i18n="notice_lessons">Демонстрационный контент. Первые 2 категории бесплатны. Остальные требуют Premium.</p>
+      </section>
+
+      <!-- ===== УРОВНИ КАТЕГОРИИ ===== -->
+      <section class="screen" id="levels-screen">
+        <div class="lesson-top">
+          <button type="button" class="back-btn" id="back-categories">←</button>
+          <span data-i18n="levels_eyebrow">УРОВНИ</span>
+          <span class="heart">♥ 5</span>
+        </div>
+        <div class="page-heading">
+          <span class="eyebrow" data-i18n="category">КАТЕГОРИЯ</span>
+          <h1 id="levels-title">Приветствия</h1>
+          <p id="levels-sub">10 уровней · пройдено 0 из 10</p>
+        </div>
+        <div class="level-grid" id="level-grid"></div>
+      </section>
+
+      <!-- ===== СЛОВАРЬ ===== -->
+      <section class="screen" id="dictionary-screen">
+        <div class="page-heading"><span class="eyebrow" data-i18n="expand_vocab">ПОПОЛНЯЙ СЛОВАРНЫЙ ЗАПАС</span><h1 data-i18n="dict_title">Мой словарь 📖</h1></div>
+        <label class="search-box">⌕ <input id="word-search" type="search" placeholder="Найти слово..." data-i18n-placeholder="search_placeholder"></label>
+        <div id="dictionary-list" class="dictionary-list"></div>
+      </section>
+
+      <!-- ===== ПРОФИЛЬ ===== -->
+      <section class="screen" id="profile-screen">
+        <div class="page-heading"><span class="eyebrow" data-i18n="achievements">ТВОИ ДОСТИЖЕНИЯ</span><h1 data-i18n="profile_title">Профиль 🏆</h1></div>
+        <div class="profile-card">
+          <div class="profile-avatar">🎅</div>
+          <h2 data-i18n="explorer">Юный исследователь</h2>
+          <p data-i18n="profile_desc">Путь изучения бурятского языка</p>
+          <div class="profile-meta">
+            <span class="meta-pill">🌐 <b id="profile-lang">—</b></span>
+            <span class="meta-pill">🎯 <b id="profile-goal">—</b></span>
+          </div>
+          <div class="profile-badges">
+            <span class="level-pill" data-i18n="level_1">⭐ УРОВЕНЬ 1</span>
+            <span class="level-pill premium-pill" id="premium-badge" hidden>👑 PREMIUM</span>
+          </div>
+        </div>
+        <div class="stats-row profile-stats">
+          <div class="stat-card"><b id="profile-xp">0</b><small>XP</small></div>
+          <div class="stat-card"><b id="profile-lessons">0</b><small data-i18n="levels">уровней</small></div>
+          <div class="stat-card"><b id="profile-words">0</b><small data-i18n="words">слов</small></div>
+        </div>
+        <div class="section-heading"><h2 data-i18n="settings">Настройки</h2></div>
+        <div class="settings-list">
+          <button type="button" class="settings-row" id="redo-onboarding">🌐 <span data-i18n="change_lang">Изменить родной язык и цель</span> <b class="arrow-circle">→</b></button>
+          <button type="button" class="settings-row" id="reset-progress">↻ <span data-i18n="reset_progress">Сбросить прогресс</span> <b class="arrow-circle">→</b></button>
+        </div>
+      </section>
+
+      <!-- ===== ЭКРАН УРОКА (DECK OF CARDS) ===== -->
+      <section class="screen" id="lesson-screen">
+        <div class="lesson-top">
+          <button type="button" class="back-btn" id="exit-lesson">×</button>
+          <div class="quiz-progress"><div id="quiz-progress-fill"></div></div>
+          <span class="heart">♥ 5</span>
+        </div>
+        
+        <div class="card-container">
+          <!-- Карточка 1: Знакомство (Flashcard) -->
+          <div class="lesson-card" id="card-flashcard" hidden>
+            <span class="eyebrow" data-i18n="new_word">НОВОЕ СЛОВО</span>
+            <div class="word-display">
+              <h1 id="fc-bur">Сайн байна!</h1>
+              <button type="button" class="sound-btn large" id="fc-speak">▶</button>
+              <p id="fc-trans"></p>
+            </div>
+            <button type="button" class="primary-btn wide" id="fc-continue" data-i18n="continue">Продолжить</button>
+          </div>
+
+          <!-- Карточка 2 и 3: Выбор варианта -->
+          <div class="lesson-card" id="card-mcq" hidden>
+            <span class="eyebrow" id="mcq-label">ВЫБЕРИ ПЕРЕВОД</span>
+            <h2 id="mcq-question">Что означает слово?</h2>
+            <div class="quiz-word"><h2 id="mcq-word">Сайн байна!</h2></div>
+            <div id="mcq-options" class="answer-list"></div>
+            <button type="button" class="primary-btn wide quiz-submit" id="mcq-check" disabled data-i18n="check_answer">Проверить</button>
+          </div>
+
+          <!-- Карточка 4: Мини-игра "Пропущенное слово" -->
+          <div class="lesson-card" id="card-fill" hidden>
+            <span class="eyebrow" data-i18n="quiz_fill">ЗАПОЛНИ ПРОПУСК</span>
+            <h2 data-i18n="q_fill_what">Вставь пропущенное слово</h2>
+            <div class="quiz-word fill-game"><h2 id="fill-sentence">Сайн ___!</h2></div>
+            <div id="fill-options" class="answer-list"></div>
+            <button type="button" class="primary-btn wide quiz-submit" id="fill-check" disabled data-i18n="check_answer">Проверить</button>
+          </div>
+
+          <!-- Карточка 5: Успех -->
+          <div class="lesson-card success-card" id="card-success" hidden>
+            <div class="success-icon">🎉</div>
+            <h1 data-i18n="excellent">Отличная работа!</h1>
+            <p id="success-desc">Уровень пройден.</p>
+            <div class="accuracy-wrap">
+              <div class="accuracy-track"><div class="accuracy-fill" id="acc-fill"></div></div>
+              <span id="acc-text">100%</span>
+            </div>
+            <button type="button" class="primary-btn wide" id="success-finish" data-i18n="back_to_levels">Вернуться к уровням</button>
+          </div>
+
+          <!-- Карточка 6: Провал (2+ ошибки) -->
+          <div class="lesson-card fail-card" id="card-fail" hidden>
+            <div class="success-icon" style="color:#e74c3c">💔</div>
+            <h1 style="color:#e74c3c">Слишком много ошибок</h1>
+            <p>Вы допустили 2 ошибки. Уровень начнется заново!</p>
+            <button type="button" class="primary-btn wide" id="fail-restart" style="background:linear-gradient(135deg, #e74c3c, #c0392b); color:#fff;">Начать заново</button>
+          </div>
+        </div>
+
+        <!-- Плашка с результатом (Верно/Неверно) -->
+        <div id="feedback-popup" class="feedback-popup" hidden>
+          <div class="fb-icon"></div>
+          <div class="fb-text"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- НИЖНИЙ БАР МЕНЮ -->
+    <nav class="bottom-nav" id="bottom-nav">
+      <button type="button" class="nav-item active" data-screen="home"><span>⌂</span><small data-i18n="nav_home">Главная</small></button>
+      <button type="button" class="nav-item" data-screen="lessons"><span>▤</span><small data-i18n="nav_lessons">Уроки</small></button>
+      <button type="button" class="nav-item" data-screen="dictionary"><span>♫</span><small data-i18n="nav_dict">Словарь</small></button>
+      <button type="button" class="nav-item" data-screen="profile"><span>♙</span><small data-i18n="nav_profile">Профиль</small></button>
+    </nav>
+  </div>
+
+  <!-- ===== МОДАЛКИ ===== -->
+  <div class="modal-backdrop" id="premium-modal" hidden>
+    <div class="modal-card">
+      <div class="premium-icon">👑</div>
+      <h2 data-i18n="prem_title">Premium доступ</h2>
+      <p data-i18n="prem_desc">Откройте все 5 категорий и 50 уровней.</p>
+      <button type="button" class="primary-btn wide" id="activate-premium" style="background:linear-gradient(135deg, #ffce7a, #ffb64d); color:#6a4200;" data-i18n="activate_prem">Активировать</button>
+      <button type="button" class="ghost-btn" id="close-premium" data-i18n="later">Позже</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="reset-modal" hidden>
+    <div class="modal-card">
+      <div class="premium-icon" style="color:#e66d73">↻</div>
+      <h2 data-i18n="reset_title">Сбросить прогресс?</h2>
+      <p data-i18n="reset_desc">Ваш опыт и пройденные уровни будут удалены. Это нельзя отменить.</p>
+      <button type="button" class="primary-btn wide" id="confirm-reset" style="background:linear-gradient(135deg, #e66d73, #c94c52); color:#fff;" data-i18n="reset_yes">Да, сбросить</button>
+      <button type="button" class="ghost-btn" id="cancel-reset" data-i18n="reset_no">Отмена</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
